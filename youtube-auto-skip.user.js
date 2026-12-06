@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.1
+// @version      2.0.2
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -39,6 +39,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.2';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -497,7 +498,9 @@
     panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
 
     const top = el('div', 'display:flex;align-items:center;justify-content:space-between;');
-    top.appendChild(el('div', 'font:600 18px -apple-system,sans-serif;', 'YouTube Auto Skip'));
+    const title = el('div', 'font:600 18px -apple-system,sans-serif;', 'YouTube Auto Skip ');
+    title.appendChild(el('span', 'font:400 13px -apple-system,sans-serif;color:#888;', 'v' + VERSION));
+    top.appendChild(title);
     const done = el('button', 'padding:6px 14px;border-radius:8px;border:none;background:#222;color:#fff;font:15px -apple-system,sans-serif;', 'Done');
     done.addEventListener('click', closePanel);
     top.appendChild(done);

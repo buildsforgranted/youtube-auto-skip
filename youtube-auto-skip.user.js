@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.0
+// @version      2.0.1
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -204,6 +204,12 @@
       return true;
     }
     if (adVideoDone(v)) return false;
+    // Desktop YouTube can undo the jump: if we're not near the end ~0.6s later, fast-forward instead.
+    if (!fallback && now - jumpedAt > 600 && v.currentTime < v.duration - 1) {
+      fallback = true;
+      jumpWithinLoaded(v);
+      v.play().catch(() => {});
+    }
     if (!fallback && now - jumpedAt > 2000 && v.readyState < 3) {
       fallback = true;
       jumpWithinLoaded(v);
@@ -283,7 +289,7 @@
     } else if (adVideoDone(v)) {
       setStatus('Auto Skip: ad over, YouTube end screen (' + skips + ')');
     } else if (fallback) {
-      setStatus('Auto Skip: jump stalled, fast-forwarding (' + skips + ')');
+      setStatus('Auto Skip: jump blocked or stalled, fast-forwarding (' + skips + ')');
     }
   }
 

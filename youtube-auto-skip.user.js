@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.2
+// @version      2.0.3
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -11,6 +11,7 @@
 // @grant        GM.xmlHttpRequest
 // @connect      sponsor.ajay.app
 // @homepageURL  https://github.com/buildsforgranted/youtube-auto-skip
+// @contributionURL https://ko-fi.com/buildsforgranted
 // @updateURL    https://raw.githubusercontent.com/buildsforgranted/youtube-auto-skip/main/youtube-auto-skip.user.js
 // @downloadURL  https://raw.githubusercontent.com/buildsforgranted/youtube-auto-skip/main/youtube-auto-skip.user.js
 // ==/UserScript==
@@ -39,7 +40,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
-  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.2';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.3';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -540,6 +541,12 @@
       openPanel();
     });
     sheet.appendChild(reset);
+
+    const tip = el('a', 'display:block;margin-top:18px;color:#666;font-size:13px;text-decoration:none;', '\u2615 Enjoying this? Buy me a coffee on Ko-fi');
+    tip.href = 'https://ko-fi.com/buildsforgranted';
+    tip.target = '_blank';
+    tip.rel = 'noopener';
+    sheet.appendChild(tip);
 
     panel.appendChild(sheet);
     document.body.appendChild(panel);

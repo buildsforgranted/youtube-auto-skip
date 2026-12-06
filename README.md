@@ -10,6 +10,8 @@ A free, small script that takes care of YouTube ads for you, so you can watch in
 
 It doesn't block ads or collect any data.
 
+Free to use. If it saves you some time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/buildsforgranted) ☕
+
 ## Install
 
 ### 👉 [Tap here to install](https://raw.githubusercontent.com/buildsforgranted/youtube-auto-skip/main/youtube-auto-skip.user.js)
@@ -59,4 +61,4 @@ Hid the AS button? Open **youtube.com/#autoskip** to get the settings back.
 - Privacy: to find sponsor sections, the script sends SponsorBlock only the first 4 characters of a scrambled (hashed) video ID, never your account or the exact video.
 - The script only ends ads after YouTube itself offers Skip, and never blocks them. Speeding up and auto-skipping ads is still a gray area under YouTube's terms; use it at your own discretion. YouTube Premium is the official way to go ad-free and support creators directly.
 
-Shared free. Not for sale.
+Shared free. Not for sale. Tips welcome at [ko-fi.com/buildsforgranted](https://ko-fi.com/buildsforgranted).

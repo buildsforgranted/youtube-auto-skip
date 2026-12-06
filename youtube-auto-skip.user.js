@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.3
+// @version      2.0.4
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -40,7 +40,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
-  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.3';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.4';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -501,6 +501,13 @@
     const top = el('div', 'display:flex;align-items:center;justify-content:space-between;');
     const title = el('div', 'font:600 18px -apple-system,sans-serif;', 'YouTube Auto Skip ');
     title.appendChild(el('span', 'font:400 13px -apple-system,sans-serif;color:#888;', 'v' + VERSION));
+    const cup = el('a', 'margin-left:8px;font-size:16px;text-decoration:none;', '\u2615');
+    cup.href = 'https://ko-fi.com/buildsforgranted';
+    cup.target = '_blank';
+    cup.rel = 'noopener';
+    cup.title = 'Buy me a coffee on Ko-fi';
+    cup.setAttribute('aria-label', 'Buy me a coffee on Ko-fi');
+    title.appendChild(cup);
     top.appendChild(title);
     const done = el('button', 'padding:6px 14px;border-radius:8px;border:none;background:#222;color:#fff;font:15px -apple-system,sans-serif;', 'Done');
     done.addEventListener('click', closePanel);

@@ -19,10 +19,12 @@ You need a free userscript app first (one-time setup, below). After that, the li
 ### iPhone and iPad (Safari)
 
 1. Install the free **[Userscripts](https://apps.apple.com/app/id1463298887)** app from the App Store and open it once.
-2. Turn it on: **Settings → Apps → Safari → Extensions → Userscripts** (on older iOS, Settings → Safari → Extensions).
-3. Open **youtube.com** in Safari, tap the **⋯** (or **AA**) button by the address bar → **Userscripts** → **Always Allow on This Website**.
-4. Open the **install link** above in Safari, tap **⋯** (or **AA**) → **Userscripts**, and tap **Install**.
-5. Go back to YouTube and reload the page.
+2. Turn it on: **Settings → Apps → Safari → Extensions → Userscripts → Allow Extension** (on older iOS, Settings → Safari → Extensions).
+3. Open **youtube.com** in Safari. Tap the **page menu** (the icon at the left end of the address bar; **AA** on older iOS). If Userscripts isn't listed, tap the puzzle-piece **More Extensions** and switch **Userscripts** on. Then tap **Userscripts** → **Always Allow on This Website**.
+4. Open the **install link** above in Safari. With the code page showing, tap the **page menu** → **Userscripts** (allow it on this page if asked) and tap **Install**.
+   - No Install button? Save the file instead: download [youtube-auto-skip.user.js](https://raw.githubusercontent.com/buildsforgranted/youtube-auto-skip/main/youtube-auto-skip.user.js) into **Files → On My iPhone (or iPad) → Userscripts**. It still updates itself.
+5. In the Userscripts menu, delete or switch off the sample **Demo** script.
+6. Reload YouTube. A small faint **AS** button near the bottom-left means it's running.
 
 Works on youtube.com in Safari only, not in the YouTube app (Apple doesn't allow add-ons there).
 

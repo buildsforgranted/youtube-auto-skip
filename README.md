@@ -52,6 +52,7 @@ Hid the AS button? Open **youtube.com/#autoskip** to get the settings back.
 ## Good to know
 
 - When Safari is in the background or the screen is locked, the page pauses and so does the script.
+- Now and then an ad shows a still "Visit site" card with a small countdown circle. The script can't dismiss these; they clear on their own in about 6 seconds, or you can tap Skip.
 - YouTube changes its player from time to time. Updates arrive automatically through the userscript app.
 - Privacy: to find sponsor sections, the script sends SponsorBlock only the first 4 characters of a scrambled (hashed) video ID, never your account or the exact video.
 - The script only ends ads after YouTube itself offers Skip, and never blocks them. Speeding up and auto-skipping ads is still a gray area under YouTube's terms; use it at your own discretion. YouTube Premium is the official way to go ad-free and support creators directly.

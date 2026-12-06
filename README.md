@@ -1,2 +1,59 @@
-# youtube-auto-skip
-Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads. Free userscript for Safari on iPhone and iPad.
+# YouTube Auto Skip
+
+A free, small script that takes care of YouTube ads for you, so you can watch in the background without tapping "Skip" every few minutes.
+
+- **Skips instantly.** The moment YouTube offers a Skip button, the ad ends and your video comes back.
+- **Shortens the wait.** Until Skip appears, and for ads that never offer Skip, the ad plays muted at 4x speed.
+- **Skips sponsor reads.** Sponsor reads, self-promotion, "like and subscribe" reminders and intros inside videos are skipped, using timestamps marked by [SponsorBlock](https://sponsor.ajay.app) users.
+- **Your choice.** A small settings panel lets you change speeds, mute, and which sections to skip.
+- **Puts things back.** Your own video always returns at its normal sound and speed.
+
+It doesn't block ads or collect any data.
+
+## Install
+
+### 👉 [Tap here to install](https://raw.githubusercontent.com/buildsforgranted/youtube-auto-skip/main/youtube-auto-skip.user.js)
+
+You need a free userscript app first (one-time setup, below). After that, the link above installs the script, and it keeps itself up to date.
+
+### iPhone and iPad (Safari)
+
+1. Install the free **[Userscripts](https://apps.apple.com/app/id1463298887)** app from the App Store and open it once.
+2. Turn it on: **Settings → Apps → Safari → Extensions → Userscripts** (on older iOS, Settings → Safari → Extensions).
+3. Open **youtube.com** in Safari, tap the **⋯** (or **AA**) button by the address bar → **Userscripts** → **Always Allow on This Website**.
+4. Open the **install link** above in Safari, tap **⋯** (or **AA**) → **Userscripts**, and tap **Install**.
+5. Go back to YouTube and reload the page.
+
+Works on youtube.com in Safari only, not in the YouTube app (Apple doesn't allow add-ons there).
+
+### Computer (Chrome, Edge, Brave, Firefox)
+
+1. Install the free **[Tampermonkey](https://www.tampermonkey.net/)** or **Violentmonkey** extension.
+2. In Chrome, you may need to switch on **Allow user scripts** for that extension (Extensions → Details).
+3. Click the **install link** above and choose **Install**.
+4. Reload YouTube.
+
+## Settings
+
+Tap the small faint **AS** button near the bottom-left of a YouTube page.
+
+| Setting | Default |
+| --- | --- |
+| Ad speed until Skip appears | 4x (choices: 1x, 2x, 4x) |
+| Mute ads | On |
+| Sections inside videos | Skip (or speed up, or off) |
+| Sponsor reads, self-promotion, reminders, intros | On |
+| Outros | Off (skipping them can jump to the next video) |
+| Status label | Off (for troubleshooting) |
+| AS button | On (switch off once you're happy) |
+
+Hid the AS button? Open **youtube.com/#autoskip** to get the settings back.
+
+## Good to know
+
+- When Safari is in the background or the screen is locked, the page pauses and so does the script.
+- YouTube changes its player from time to time. Updates arrive automatically through the userscript app.
+- Privacy: to find sponsor sections, the script sends SponsorBlock only the first 4 characters of a scrambled (hashed) video ID, never your account or the exact video.
+- The script only ends ads after YouTube itself offers Skip, and never blocks them. Speeding up and auto-skipping ads is still a gray area under YouTube's terms; use it at your own discretion. YouTube Premium is the official way to go ad-free and support creators directly.
+
+Shared free. Not for sale.

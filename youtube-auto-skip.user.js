@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.6
+// @version      2.0.7
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -40,7 +40,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
-  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.6';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.7';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -78,7 +78,31 @@
       ' r' + v.readyState + ' x' + v.playbackRate + (findSkipButton() ? ' skipBtn' : '');
   }
 
-  function setStatus(text) { statusBase = text; renderStatus(); }
+  // Troubleshooting log: only while the status label is on. Kept on this device
+  // (last 400 lines) so ad breaks can be reviewed afterwards.
+  const LOG_KEY = 'youtube-auto-skip-log';
+  let lastLoggedText = '';
+  let lastLoggedAt = 0;
+  function debugLog(text) {
+    if (!S.showStatus) return;
+    const now = Date.now();
+    if (text === lastLoggedText && now - lastLoggedAt < 1000) return; // at most once a second unless something changes
+    lastLoggedText = text;
+    lastLoggedAt = now;
+    const line = text + detail();
+    try {
+      const log = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      log.push(new Date().toTimeString().slice(0, 8) + ' ' + line);
+      while (log.length > 400) log.shift();
+      localStorage.setItem(LOG_KEY, JSON.stringify(log));
+    } catch (e) {}
+  }
+
+  function setStatus(text) {
+    statusBase = text;
+    renderStatus();
+    if (adPlayer() || /skipped|end card|fast-forward|end screen/.test(text)) debugLog(text);
+  }
 
   function renderStatus() {
     if (!S.showStatus) { if (badge) { badge.remove(); badge = null; } return; }

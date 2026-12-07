@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.5
+// @version      2.0.6
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -40,7 +40,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
-  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.5';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.6';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -500,10 +500,12 @@
     if (!document.body || (panel && panel.isConnected)) return;
     const set = (k, v) => { S[k] = v; saveSettings(); };
 
-    panel = el('div', 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;');
+    panel = el('div', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;');
     const sheet = el('div',
-      'background:#fff;color:#222;width:100%;max-width:520px;max-height:85vh;overflow:auto;' +
-      'border-radius:14px 14px 0 0;padding:16px 18px 28px;font:15px -apple-system,sans-serif;box-sizing:border-box;');
+      'background:#fff;color:#222;width:100%;max-width:520px;max-height:78vh;max-height:78dvh;overflow:auto;' +
+      '-webkit-overflow-scrolling:touch;border-radius:14px 14px 0 0;padding:20px 18px 28px;' +
+      'padding-bottom:calc(28px + env(safe-area-inset-bottom));font:15px -apple-system,sans-serif;' +
+      'line-height:1.3;box-sizing:border-box;');
     panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
 
     const top = el('div', 'display:flex;align-items:center;justify-content:space-between;');

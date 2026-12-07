@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Auto Skip
 // @namespace    youtube-viewer-assistant
-// @version      2.0.4
+// @version      2.0.5
 // @description  Skips YouTube ads the moment Skip appears, plays ads faster until then, and skips sponsor reads (via SponsorBlock). Settings panel included.
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
@@ -40,7 +40,7 @@
   };
 
   const STORE_KEY = 'youtube-auto-skip-settings';
-  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.4';
+  const VERSION = (typeof GM !== 'undefined' && GM && GM.info && GM.info.script && GM.info.script.version) || '2.0.5';
   const CATEGORY_LABELS = {
     sponsor: 'Sponsor reads',
     selfpromo: 'Self-promotion',
@@ -140,14 +140,18 @@
     return null;
   }
 
+  // Simulated tap on Skip. Kept harmless: if anything here fails (for example inside
+  // Tampermonkey's sandbox), the skip logic below still runs.
   function tap(el) {
-    const r = el.getBoundingClientRect();
-    const opts = { bubbles: true, cancelable: true, composed: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, view: window };
-    try { el.dispatchEvent(new PointerEvent('pointerdown', { ...opts, pointerType: 'touch', isPrimary: true })); } catch (e) {}
-    el.dispatchEvent(new MouseEvent('mousedown', opts));
-    try { el.dispatchEvent(new PointerEvent('pointerup', { ...opts, pointerType: 'touch', isPrimary: true })); } catch (e) {}
-    el.dispatchEvent(new MouseEvent('mouseup', opts));
-    el.click();
+    try {
+      const r = el.getBoundingClientRect();
+      const opts = { bubbles: true, cancelable: true, composed: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+      try { el.dispatchEvent(new PointerEvent('pointerdown', { ...opts, pointerType: 'touch', isPrimary: true })); } catch (e) {}
+      try { el.dispatchEvent(new MouseEvent('mousedown', opts)); } catch (e) {}
+      try { el.dispatchEvent(new PointerEvent('pointerup', { ...opts, pointerType: 'touch', isPrimary: true })); } catch (e) {}
+      try { el.dispatchEvent(new MouseEvent('mouseup', opts)); } catch (e) {}
+      el.click();
+    } catch (e) {}
   }
 
   // ======================= YouTube ads =======================
@@ -413,6 +417,10 @@
 
   // ======================= Main loop =======================
   function tick() {
+    try { tickInner(); } catch (e) { console.warn('[YouTube Auto Skip]', e); }
+  }
+
+  function tickInner() {
     const v = currentAdVideo();
     if (v) { adTick(v); return; }
     if (inAd) endAd();
